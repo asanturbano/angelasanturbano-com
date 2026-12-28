@@ -19,7 +19,7 @@ function page(title,desc,path,body,img){
 <link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="paper.css?v=9"></head><body>
+<link rel="stylesheet" href="paper.css?v=10"></head><body>
 <header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
 <nav>${nav('index','Writing')}${nav('projects','Projects &amp; ideas')}${nav('about','About')}${nav('history','History')}${nav('subscribe',rss)}</nav></header>
 <main>${body}</main>

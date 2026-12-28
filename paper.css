@@ -1,5 +1,5 @@
 :root{--display:"IM Fell English",Cochin,"Palatino Linotype",Georgia,serif;--book:Karla,system-ui,sans-serif;color-scheme:light;--bg:#fff5dc;--ink:#87371f;--sub:#834630;--line:#ae74575c;--accent:#a23a19;--prose:#70341f}
-html{min-height:100%;background:#f8ecd2}
+html{min-height:100%;background:#fff5de url("parchment.svg?v=3") repeat}
 @media screen{
   /* A low, broad swell and a second, narrower crease travel independently. */
   html::before,html::after{
@@ -8,14 +8,14 @@ html{min-height:100%;background:#f8ecd2}
   }
   html::before{
     background:radial-gradient(ellipse 78% 145% at -8% 16%,
-      transparent 32%,rgba(152,92,40,.075) 47%,rgba(255,255,237,.5) 60%,
+      transparent 32%,rgba(152,92,40,.10) 47%,rgba(255,255,237,.57) 60%,
       transparent 76%,rgba(151,91,38,.07) 90%,transparent 100%);
-    animation:paper-swell 18s ease-in-out -5s infinite alternate;
+    animation:paper-swell 13s ease-in-out -5s infinite alternate;
   }
   html::after{
     background:radial-gradient(ellipse 92% 155% at 105% 118%,
-      transparent 38%,rgba(255,255,243,.42) 54%,rgba(154,93,42,.06) 62%,transparent 74%);
-    animation:paper-crease 13s ease-in-out -9s infinite alternate;
+      transparent 38%,rgba(255,255,243,.42) 54%,rgba(154,93,42,.085) 62%,transparent 74%);
+    animation:paper-crease 9.5s ease-in-out -3s infinite alternate;
   }
   @keyframes paper-swell{
     from{transform:translate3d(-12%,2%,0) skewX(-5deg)}
