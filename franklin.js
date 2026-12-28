@@ -21,14 +21,13 @@
   const returning=t>=6.6
   const local=t-(returning?6.6:2.9)
   const stand=ease(clamp(local/.33))*ease(clamp((3.45-local)/.34))
-  const u=clamp((local-.21)/3)
+  const u=clamp((local-.33)/2.8)
   const distance=u<.1?5*u*u/.9:u>.9?1-5*(1-u)**2/.9:(u-.05)/.9
   const pos=returning?1-distance:distance
   const x=span*pos
   dog.style.transform='translateX('+x+'px)'
-  dog.style.opacity=1-.51*ease(clamp(Math.min(pos,1-pos)*5))
-  const phase=distance*6*2*pi
-  const bounce=2.6*Math.sin(phase)**2
+  const phase=distance*8*2*pi
+  const bounce=1.9*Math.sin(phase)**2
   sit.setAttribute('opacity',1-stand)
   walk.setAttribute('opacity',stand)
   transform(sit,'translate(0 '+(-4*stand)+')')
@@ -39,20 +38,20 @@
   // Sweep her tail behind her haunches during each turn.
   const side=1-2*ease(clamp((t-6.28)/.39))+2*ease(clamp((t-9.89)/.36))
   const tailScale=mirrored?-side:side
-  transform(tail,'translate(64 0) scale('+tailScale+' 1) translate(-64 '+(-stand*(7+bounce))+') rotate('+ (stand*(29+10*Math.sin(phase))+5*Math.sin(5*t))+' 41 72)')
+  transform(tail,'translate(64 0) scale('+tailScale+' 1) translate(-64 '+(-stand*(2+bounce))+') rotate('+ (stand*(19+8*Math.sin(phase))+5*Math.sin(5*t))+' 41 72)')
   ground.setAttribute('opacity',.16-.015*bounce)
-  transform(back,'translate(0 '+(-bounce)+')')
-  transform(profile,'translate(0 '+(-bounce)+') rotate('+ (2*Math.sin(2*phase))+' 84 46)')
+  transform(back,'translate(0 '+(5-bounce)+')')
+  transform(profile,'translate(0 '+(5-bounce)+') rotate('+ (2*Math.sin(2*phase))+' 84 46)')
   legs.forEach((leg,i)=>{
    const front=i%2===1
    const a=phase+(i===0||i===3?0:pi)
    const lift=Math.max(0,Math.sin(a))
    const hip=(front?83:40)+(i>1?-3:0)
-   const foot=hip-(front?0:4)-18*Math.cos(a)
-   const y=91-15*lift
-   const joint=hip+(foot-hip)*.44+(front?-5:8)
-   const ankle=foot+(front?2:-6)-lift*6
-   leg.setAttribute('d',`M${hip} ${56-bounce} L${joint} ${71-6*lift} L${ankle} ${y-9} L${foot} ${y} h5`)
+   const foot=hip-(front?0:4)-13*Math.cos(a)
+   const y=91-10*lift
+   const joint=hip+(foot-hip)*.44+(front?-3:6)
+   const ankle=foot+(front?1:-4)-lift*4
+   leg.setAttribute('d',`M${hip} ${65-bounce} L${joint} ${76-4*lift} L${ankle} ${y-6} L${foot} ${y} h5`)
   })
   if(t<10.3)requestAnimationFrame(animate)
   else observer.disconnect()
