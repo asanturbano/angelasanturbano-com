@@ -19,16 +19,12 @@ function page(title,desc,path,body,img){
 <link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&amp;family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">
-<link rel="stylesheet" href="paper.css?v=10"></head><body>
-<header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
+<link rel="stylesheet" href="paper.css?v=11"></head><body>
+<header><a class="brand" href="index.html">${read('franklin.svg')}<span>Angela Santurbano</span></a>
 <nav>${nav('index','Writing')}${nav('projects','Projects &amp; ideas')}${nav('about','About')}${nav('history','History')}${nav('subscribe',rss)}</nav></header>
 <main>${body}</main>
 <footer id="reach-out"><a href="https://www.linkedin.com/in/angela-santurbano/">LinkedIn ↗</a><a href="https://x.com/angelasanturb">X ↗</a></footer>
-<script src="franklin.data.js"></script><script src="ink.js"></script><script>
-const dog=Ink.franklin(document.querySelector('#dog'),{w:100})
-dog.strokes.forEach(s=>Ink.show(s,1))
-dog.washes.forEach(w=>w.setAttribute('opacity',1))
-</script></body></html>`
+<script src="franklin.js"></script></body></html>`
 }
 const ids=new Set()
 for(const p of posts){
