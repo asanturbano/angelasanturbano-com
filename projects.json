@@ -1,0 +1,57 @@
+[
+  {
+    "id": "margin",
+    "title": "Margin",
+    "description": "I wanted a place to collect ideas, write for ten minutes a day, and get editorial feedback after I’ve put my own thoughts on paper.",
+    "updated": "2026-12",
+    "alt": "Margin’s daily question and empty writing space"
+  },
+  {
+    "title": "Solids app",
+    "description": "An app to help parents navigate introducing solids to their baby, starting at 6 months.",
+    "link": "https://solids-weld.vercel.app/",
+    "id": "solids",
+    "updated": "2026-10",
+    "alt": "Solids welcome screen for setting up a feeding plan"
+  },
+  {
+    "title": "The Coffee Houses of San Francisco",
+    "description": "My favorite SF coffee shops as a five-volume clothbound guide, a 3D bookshelf where you pull out a volume and turn its pages.",
+    "link": "https://asanturbano.github.io/coffee-houses-sf/",
+    "id": "coffee",
+    "updated": "2026-08",
+    "alt": "Clothbound San Francisco coffee guides arranged on a shelf"
+  },
+  {
+    "title": "Neko Fortune Teller",
+    "description": "A grandmotherly maneki-neko reads your Four Pillars fortune in 3D, fully voiced and open late.",
+    "link": "https://neko-fortune-teller.up.railway.app",
+    "id": "neko",
+    "updated": "2026-08",
+    "alt": "A golden fortune cat in a lantern-lit alley"
+  },
+  {
+    "title": "Fintech voice agent",
+    "description": "A voice agent for financial services, with evaluations built in for strong compliance. Demo on request.",
+    "link": "https://frontierbuilds.substack.com/p/i-built-a-customer-support-voice",
+    "id": "voice",
+    "updated": "2026-07",
+    "alt": "Harbor Community Bank voice assistant with a Speak to someone button"
+  },
+  {
+    "title": "Ancora",
+    "description": "Practice hard conversations out loud with an AI coach. Built solo, promoted in the wild.",
+    "link": "https://ancora.coach",
+    "id": "ancora",
+    "updated": "2026-02",
+    "alt": "Ancora’s conversation practice homepage"
+  },
+  {
+    "title": "Research synthesizer",
+    "description": "Point it at an arXiv paper plus your title and company; get the top product innovation, a competitive analysis, and the engineering effort.",
+    "link": null,
+    "id": "research",
+    "updated": "2026-01",
+    "alt": "Decoder’s company context and research paper form"
+  }
+]

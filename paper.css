@@ -25,7 +25,6 @@ small,.updated,.meta{color:var(--sub)}
 .updated{display:block;font-size:13px;margin-top:5px}
 #about h2{margin:50px 0 24px;font:400 30px var(--display)}
 footer{border-top:1px solid var(--line);padding:24px 0 48px}
-footer a:last-child{margin-left:auto}
 article,.bio{font:19px/1.65 var(--book);color:#deddd8;overflow-wrap:anywhere}
 article h1{margin:22px 0 14px;color:var(--ink)}
 article h2,h3{font:400 32px/1.16 var(--display);letter-spacing:-.5px;margin:46px 0 20px;color:var(--ink)}
@@ -41,8 +40,6 @@ strong{font:600 28px var(--book)}
 button{border:1px solid currentColor;background:transparent;padding:8px 12px;margin:18px 0;border-radius:4px;cursor:pointer}
 .bio p{margin:0 0 1em}
 .bio p:first-child::first-letter{float:left;font:normal 400 3em/.85 var(--display);margin:.055em .1em 0 0;color:var(--gold)}
-#about details{margin-top:42px;font-size:15px;color:var(--sub)}
-#about summary{cursor:pointer}
 @media(max-width:670px){
 body{padding:0 21px}
 header{align-items:start;flex-direction:column;gap:20px;padding:24px 0 18px}
@@ -53,4 +50,28 @@ h1{font-size:38px;margin-bottom:28px}
 .calc{padding:16px}
 article,.bio{font-size:18px}
 footer{gap:14px}
+}
+time.updated,.history time{font-size:14px;color:var(--sub);margin-top:8px;font-variant-numeric:tabular-nums}
+.projects li{display:grid;grid-template-columns:34% 1fr;align-items:start;gap:24px}
+.projects li .shot{display:block;margin-top:4px}
+.projects li .shot:after{content:none}
+.shot img,.history img{display:block;width:100%;border-radius:5px;border:1px solid var(--line)}
+.shot{cursor:zoom-in}
+.shot:hover img,.history a:hover img{border-color:var(--gold)}
+.history time{display:block;color:var(--gold);margin:0 0 7px}
+.history img{margin-top:18px}
+.history .row{margin-bottom:44px}
+dialog{padding:0;background:none;border:0;max-width:94vw;max-height:96vh}
+dialog::backdrop{background:rgb(0 0 0 / .86)}
+dialog button{margin:0 0 10px auto;color:white}
+dialog img{max-width:94vw;max-height:80vh;display:block;border-radius:5px}
+@media(max-width:760px){
+header{align-items:start;flex-direction:column;gap:20px;padding:24px 0 18px}
+nav{justify-content:space-between;width:100%;gap:6px}
+}
+@media(max-width:510px){
+.projects li{display:flex;flex-direction:column-reverse;gap:10px;margin-bottom:36px}
+.projects .shot{width:100%}
+nav{flex-wrap:wrap;font-size:clamp(12px,3.55vw,15px)}
+nav svg{display:none}
 }
