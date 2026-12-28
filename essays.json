@@ -1,0 +1,25 @@
+[
+  {
+    "slug":"decoder",
+    "title":"5 Lessons from building (and killing) an AI product",
+    "summary":"I built Decoder to help product managers make sense of research papers. Then I did the math on what would happen if people actually used it.",
+    "date":"2026-02-12",
+    "image":"art/decoder.jpg",
+    "alt":"A woman adjusts a blue machine that turns a stack of research papers into a paper bird.",
+    "source":"https://frontierbuilds.substack.com/p/5-lessons-from-building-and-killing"
+  },
+  {
+    "slug":"reading",
+    "title":"Reading, Shipping, and Standing Out",
+    "summary":"Why I read books in clusters, what I learned from Stripe and Figma, and the case for developing taste.",
+    "date":"2025-05-11",
+    "source":"https://angelasanturbano.substack.com/p/reading-shipping-and-standing-out"
+  },
+  {
+    "slug":"disagreements",
+    "title":"How I address disagreements",
+    "summary":"Two questions that help me speak up when I’m tempted to keep the peace.",
+    "date":"2024-11-18",
+    "source":"https://angelasanturbano.substack.com/p/how-i-address-disagreements"
+  }
+]

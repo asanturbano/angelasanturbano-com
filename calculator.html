@@ -1,0 +1,27 @@
+<aside class="calc" id="cost">
+<h3>What if Decoder took off?</h3>
+<p>Try my 12-page paper at a different scale. Assume each reader runs one analysis a day.</p>
+<label>Daily readers <output for="people" id="count">1,000</output>
+<input id="people" type="range" min="100" max="20000" step="100" value="1000"></label>
+<label>Cost per analysis <output for="rate" id="price">$0.40</output>
+<input id="rate" type="range" min="1" max="100" value="40" aria-label="Cost per analysis in cents"></label>
+<div class="totals" aria-live="polite"><div>Per day<strong id="day">$400</strong></div><div>Over 30 days<strong id="month">$12,000</strong></div></div>
+<button type="button" id="example">Try the 10,000-reader example</button>
+<small>API costs only. This assumes a fixed price per paper.</small>
+</aside>
+<script>
+{
+const get = id => document.getElementById(id)
+const people=get('people'), rate=get('rate')
+function update(){
+ const cost=people.value*rate.value/100
+ get('count').value=Number(people.value).toLocaleString('en-US')
+ get('price').value='$'+(rate.value/100).toFixed(2)
+ get('day').textContent='$'+cost.toLocaleString('en-US')
+ get('month').textContent='$'+(cost*30).toLocaleString('en-US')
+}
+people.oninput=rate.oninput=update
+get('example').onclick=()=>{people.value=10000; rate.value=40; update()}
+update()
+}
+</script>

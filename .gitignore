@@ -3,3 +3,6 @@ Thumbs.db
 
 # Private reference material (e.g. photos of Franklin) — local only, never committed
 reference/
+
+# Keep unfinished writing out of Git
+drafts/

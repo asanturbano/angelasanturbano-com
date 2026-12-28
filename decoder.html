@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 Lessons from building (and killing) an AI product · Angela Santurbano</title><meta name="description" content="I built Decoder to help product managers make sense of research papers. Then I did the math on what would happen if people actually used it.">
+<link rel="canonical" href="https://angelasanturbano.com/decoder"><link rel="icon" href="favicon.svg?v=2">
+<meta property="og:title" content="5 Lessons from building (and killing) an AI product · Angela Santurbano"><meta property="og:image" content="https://angelasanturbano.com/art/decoder.jpg">
+<link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
+<link rel="stylesheet" href="paper.css"></head><body>
+<header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
+<nav><a href="index.html#writing">Writing</a><a href="index.html#projects">Projects &amp; ideas</a><a href="index.html#about">About</a><a href="subscribe.html"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2.3" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 2a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2.5" fill="none"/></svg> RSS</a></nav></header>
+<main>
+<article><a href="index.html#writing">← Writing</a><h1>5 Lessons from building (and killing) an AI product</h1><div class="meta">Feb 12, 2026 &nbsp; · &nbsp; 9 min read</div>
+<a class="action" href="#cost">Try the cost calculator ↓</a>
+<img src="art/decoder.jpg" alt="A woman adjusts a blue machine that turns a stack of research papers into a paper bird."><p>I’ve been in product for 10+ years and am currently a product lead at Square. I’m not an engineer, but I’ve been learning to code with AI tools over the past 12 months (100 days of code).</p>
+
+<p>I built this project to understand prompt chaining workflows firsthand, not just in theory.</p>
+
+<p>This is what I learned building Decoder, including why I pushed it to production and then decided not to ship it. First, some context on why I built Decoder in the first place.</p>
+
+<p>Traditional product management starts with identifying customer problems, then exploring solutions to solve that problem in a specific structure with software. With frontier technology, AI product management requires you to first start with the novel technology and think of new use cases that are tied to customer problems. In Lenny’s chat with Nick Turley, he mentions that “the model is the product” and he emphasizes the importance of shipping an open-ended product before improving on specific use cases based on customer feedback.</p>
+
+<p>AI product managers therefore need to spend more time exploring frontier technology and also glean insights from interesting technical papers. I don’t come from a research background. I’ve been reading papers, stopping to look up terms, and looking up terms to translate the newest capabilities and what’s possible for the products I lead. PMs that come from more traditional backgrounds like myself struggle to read papers, understand what's significant, and translate technical findings into product implications.</p>
+
+<p>I decided to focus on helping PMs who struggle reading through a full technical paper for the first time, and understanding how it applies to their product and what they might do within the context of their current business. I built Decoder to help AI company PMs quickly assess research papers.</p>
+
+<h2>Solution: Decoder</h2>
+
+<p>Decoder uses prompt chaining, where each LLM call’s output feeds into the next, to move from raw paper analysis to competitive intelligence to actionable PM insights. What differentiates Decoder from simply typing it into ChatGPT or Claude is that it automatically focuses on translating a technical paper into product implications. </p>
+
+<p>The assumption is that AI PMs need a tool to constantly do this to stay ahead of technological innovation. What differentiates Decoder from NotebookLM is that Decoder also enriches the analysis with external information like competitive intelligence, searching for related announcements, competitor capabilities, and market activity, then synthesizes everything into actionable PM insights using prompt chaining.</p>
+
+<p>Building Decoder also taught me five lessons and helped me experiment orchestrating multiple tools and build a workflow to prompt-chain. Some lessons are about product craft, some about AI economics, and the last one is about knowing when to walk away.</p>
+
+<h2>Lesson 1: Focus on building the minimum lovable product and ruthlessly cut scope</h2>
+
+<p>I knew I wanted to scope it to an MVP, but even while I logically knew that, as I was thinking of requirements, it slowly grew in requirements. With AI, it’s also easy to be lazy and just build out a full prototype. Claude tends to lead you down the path to build a lot of unit testing, permissions and security measures. Before you know it, your app can get bloated and slow.</p>
+
+<p>I decided to focus at a minimum to help someone achieve an outcome end to end: fully understanding the product implications of a technical paper for their business and translate it into outcomes or next steps to build that product.</p>
+
+<p>I started in Claude Code’s planning mode to sketch the product, built an MVP, iterated on localhost, and pushed to production.</p>
+
+<p>I started with a simple wrapper with a research report and then further built out the product. Part of my project was learning the benefits of prompt chaining and wanted to make sure I built up some experience with that.</p>
+
+<h2>Lesson 2: Make sure that each LLM call has a clearly defined, separate and distinct job</h2>
+
+<p>I had told Claude I was working on better understanding what prompt chaining looked like and Claude suggested 5 distinct prompts I could build to accomplish this.</p>
+
+<p>Because I created multiple prompts without clearly defined separate jobs, they ended up doing very similar things and having almost identical outputs. For example, prompt 5 was a synthesis and actually just captured the same insights as prompts 3 &amp; 4 combined. What I realized is that each prompt needs a clear and defined job different from the other. It’s like putting multiple interns on the same job, you end up getting the same work but paying each separate intern and very low ROI.</p>
+
+<p>I started with 5 prompts and realized I actually only needed 2 prompts: one for summarizing into the most important insights and another prompt for competitive analysis and recommendation as it applied to the specific business.</p>
+
+<p>I started consolidating all these prompts.</p>
+
+<p>I decided to remove Prompt 2, since I didn’t really need Prompt 2 from a business need perspective. Web search looked cheap until I realized each prompt was calling it 3-5 times, and each search adds latency.</p>
+
+<p>I combined prompts 3 &amp;4 because they were doing similar jobs, comparing the paper and understanding how it applied to the business.</p>
+
+<p>I removed prompt 5: Looking at the report, it showed the same output as Prompts 3 &amp; 4, almost 90% identical</p>
+
+<p>From my Decoder experience, the practical test for a distinct prompt was:</p>
+
+<p>Does the step have a clear and distinct output from the other steps? Prompt 5 (synthesis) was producing 90% identical output to the previous steps. It was just reformatting. When I combined prompts, quality didn’t drop but cost halved</p>
+
+<p>Does each step need its own separate context or instructions to do its job? The final architecture worked because step 1 (summarize the paper) and step 2 (competitive analysis for a specific business) needed different system prompts, different context, and produced distinct outputs</p>
+
+<h2>Lesson 3: Track costs meticulously when building full AI product</h2>
+
+<p>When I first started building, I ran into issues where I realized each prompt was taking a long time and costing a lot. Here were the times to run each prompt when I had consolidated to 2 prompts:</p>
+
+<p>Prompt 1: 0-71 seconds</p>
+
+<p>Prompt 2: 71 - 160 seconds</p>
+
+<p>When I was testing the product, waiting for it to finish running was slow and a poor experience. The latency was an indication that each prompt was also draining tokens.</p>
+
+<p>When I tested with a 12-page paper (’Attention is All You Need’), it took 170 seconds to analyze and cost ~$0.40 in API calls. Now imagine scaling to 10k users, each person uses it 1x a day. This is probably for one of the smallest technical papers too. That would cost $4k a day. I’d rather not find a lot of traction if I had to subsidize personally a side project app.</p>
+<aside class="calc" id="cost">
+<h3>What if Decoder took off?</h3>
+<p>Try my 12-page paper at a different scale. Assume each reader runs one analysis a day.</p>
+<label>Daily readers <output for="people" id="count">1,000</output>
+<input id="people" type="range" min="100" max="20000" step="100" value="1000"></label>
+<label>Cost per analysis <output for="rate" id="price">$0.40</output>
+<input id="rate" type="range" min="1" max="100" value="40" aria-label="Cost per analysis in cents"></label>
+<div class="totals" aria-live="polite"><div>Per day<strong id="day">$400</strong></div><div>Over 30 days<strong id="month">$12,000</strong></div></div>
+<button type="button" id="example">Try the 10,000-reader example</button>
+<small>API costs only. This assumes a fixed price per paper.</small>
+</aside>
+<script>
+{
+const get = id => document.getElementById(id)
+const people=get('people'), rate=get('rate')
+function update(){
+ const cost=people.value*rate.value/100
+ get('count').value=Number(people.value).toLocaleString('en-US')
+ get('price').value='$'+(rate.value/100).toFixed(2)
+ get('day').textContent='$'+cost.toLocaleString('en-US')
+ get('month').textContent='$'+(cost*30).toLocaleString('en-US')
+}
+people.oninput=rate.oninput=update
+get('example').onclick=()=>{people.value=10000; rate.value=40; update()}
+update()
+}
+</script>
+
+
+<p>Running prompt chaining within the app using the API that cost ~$0.4 per analysis made me quickly hit my rate limit because I sent a full 30k-token paper to every prompt out of a total of 2 prompts (60k tokens total in my example runs). I realized I needed to balance cost optimization with quality of the output.</p>
+
+<p>For something like that, it was worth thinking of the product as an async experience, sending an email once the report was done rather than letting the user assume that it would be done immediately but also think about whether it was truly driving value to a user.</p>
+
+<p>I learned to get a quick estimate on token usage and latency before building it and understand whether the cost was worth shipping to users.</p>
+
+<h2>Lesson 4: Build a simple file structure for LLMs to read and write code</h2>
+
+<p>As I was building my app while vibe coding, building new functionality was taking extremely long. I realized it was because the codebase was huge.</p>
+
+<p>I started getting these types of errors: 429 {”type”:”error”,”error”:{”type”:”rate_limit_error”,”message”:”This request would exceed the rate limit for your organization (1e3a1c41-588b-4bbc-85f4-1f7bf0d8d5fc) of 30,000 input tokens per minute</p>
+
+<p>My app was 4,800 lines of codes. This was making Claude code lose context. I would start from reading from the beginning of the file again because it was chunking by 500 lines and losing the relevant context. Claude Code struggled dramatically because of how big the main file was and the build process broke down down fast.</p>
+
+<p>If it made an update, it would do so without referring to the whole codebase, and break something somewhere else in the code. I was stuck in a loop where it would refer to one part of the code, make a revision, realize it didn’t accurately account for another 500 lines of code, and start over. I burned tokens pretty quickly after this and with a $20 month plan, would hit my limit after 3 iterations with Claude Code in a 10-minute window and have to wait another 5 hours to build again.</p>
+
+<p>I needed to chunk out my code. I created multiple separate files so that my main page referred to components rather than having everything in a single file. I cleaned up the code, figuring out the common components for their separate pages and, made sure the main page had good indexing calling those components.</p>
+
+<p>If you’re building with AI coding tools, structure your codebase for the LLM just as you would for another engineer, with smaller, modular files with clear boundaries. This will save you time and tokens. I learned verifying things work by looking at the output breaks down when the codebase gets complex because of vibe coding.</p>
+
+<h2>Final lesson 5: Know when to kill a project</h2>
+
+<p>In the end, I decided not to ship Decoder. This product in itself didn’t feel differentiated enough from someone just using ChatGPT or Claude directly themselves, a general purpose more easily accessible tool. It also cost on average ~$0.40 to run on an individual research paper.</p>
+
+<p>I pushed it to production to finish what I started, then closed the chapter.</p>
+
+<p>Through building, I learned about defining various prompts, using Claude code planning mode more closely, and balancing latency and cost considerations with user experience. Building Decoder taught me that understanding model capabilities is just the starting point; the harder work is knowing when those capabilities translate to a product worth shipping.</p>
+
+<p>I realized a PM could get most of this value by setting up a Claude Skill or Cowork and work directly in the Claude chat interface. There are no API costs, no infrastructure. The workflows around history and export weren’t enough to justify the cost differential.</p>
+
+<h2>References</h2>
+
+<p><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents, Anthropic</a></p>
+
+<p class="meta">Text edition from <a href="https://frontierbuilds.substack.com/p/5-lessons-from-building-and-killing">Substack ↗</a>. See the original for media and links.</p>
+<hr><p><a href="subscribe.html">Subscribe via RSS</a></p><a href="reading.html">Read next &nbsp; → &nbsp; Reading, Shipping, and Standing Out</a></article></main>
+<footer id="reach-out"><a href="https://www.linkedin.com/in/angela-santurbano/">LinkedIn ↗</a><a href="https://x.com/angelasanturb">X ↗</a><a href="notebook.html">The notebook</a><a href="subscribe.html"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2.3" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 2a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2.5" fill="none"/></svg> RSS</a></footer>
+<script src="franklin.data.js"></script><script src="ink.js"></script><script>
+const dog=Ink.franklin(document.querySelector('#dog'),{w:100})
+dog.strokes.forEach(s=>Ink.show(s,1))
+dog.washes.forEach(w=>w.setAttribute('opacity',1))
+</script></body></html>

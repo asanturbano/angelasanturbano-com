@@ -1,0 +1,182 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading, Shipping, and Standing Out · Angela Santurbano</title><meta name="description" content="Why I read books in clusters, what I learned from Stripe and Figma, and the case for developing taste.">
+<link rel="canonical" href="https://angelasanturbano.com/reading"><link rel="icon" href="favicon.svg?v=2">
+<meta property="og:title" content="Reading, Shipping, and Standing Out · Angela Santurbano"><meta property="og:image" content="https://angelasanturbano.com/og.jpg">
+<link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
+<link rel="stylesheet" href="paper.css"></head><body>
+<header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
+<nav><a href="index.html#writing">Writing</a><a href="index.html#projects">Projects &amp; ideas</a><a href="index.html#about">About</a><a href="subscribe.html"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2.3" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 2a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2.5" fill="none"/></svg> RSS</a></nav></header>
+<main>
+<article><a href="index.html#writing">← Writing</a><h1>Reading, Shipping, and Standing Out</h1><div class="meta">May 11, 2025 &nbsp; · &nbsp; 7 min read</div>
+
+<h2>Reading: What Still Matters When AI Can Do Everything</h2>
+
+<p>In a world where we can synthesize a 100-page financial report in five minutes, condense a three-hour video from Dwarkesh Patel into a 20-minute LM Notebook recap or generate an architectural diagram from a giant repo using Devon, the barriers to consuming complex content are rapidly disappearing.</p>
+
+<p>Anyone curious enough to explore domains out of their current expertise can now access this distilled knowledge in minutes. But this speed comes at a cost: critical thinking is quietly eroding when we can consume the essence without pattern matching, interpretation, and analysis.</p>
+
+<p>Slow, intentional, and immersive, reading remains a critical ritual to sharpen your critical thinking. I hope we don’t drift into a world where deep reading becomes obsolete…</p>
+
+<p>To stay sharp, these are three heuristics that I use for considering what to read next:</p>
+
+<h2>Method 1: Cluster reading</h2>
+
+<p>I don’t read books in isolation. I evaluate each book in the context of a shared theme. For example, I went deep on the topic of focus and time management, reading Indistractible, Positive Intelligence, and 10,000 hours. There were overarching themes across books, or compounding insights that made it easy to figure out which book I should read next.</p>
+
+<p>These are some of the clusters that I’ve built up over the years.</p>
+
+<p>Focus and time management</p>
+
+<p>Four Thousand Weeks: Time Management for Mortals</p>
+
+<p>Positive intelligence</p>
+
+<p>Indistractible</p>
+
+<p>Data science and statistics</p>
+
+<p>On the Edge: The Art of Risking Everything</p>
+
+<p>Superforecasting: The Art and Science of Prediction</p>
+
+<p>How I Learned to Understand the World: A Memoir</p>
+
+<p>Tech &amp; Innovation</p>
+
+<p>The Innovation Stack: Building an Unbeatable Business One Crazy Idea at a Time</p>
+
+<p>The Innovators: How a Group of Inventors, Hackers, Geniuses, and Geeks Created the Digital Revolution</p>
+
+<p>Chip War: The Fight for the World's Most Critical Technology</p>
+
+<h2>Method 2: Balance</h2>
+
+<p>At any given moment, I keep one fiction and non-fiction book or biography in rotation.</p>
+
+<p>Nonfiction sharpens my thinking and builds up mental models and frameworks to think about the world and fiction provides my emotional connection to others and feeds my constant need for stories.</p>
+
+<h2>Method 3: Epics</h2>
+
+<p>Stories transport me to a new world. Long-running series can reshape how we think through the immersion in character development and world building. I gravitate toward fantasy and scifi epics. </p>
+
+<p>I’ve also enjoyed multi-generational books. I learn the lessons built over generations, not just from a single person’s perspective. I’ve found multi-generational novels offer rare wisdom: they reveal how much of our thinking is shaped by inherited narratives around money, careers and relationships. I realize that I’m not reacting to a personal experience, but to the unresolved fears and hopes from my parents.</p>
+
+<p>Finally, there are two important things to consider beyond these reading heuristics:</p>
+
+<p>Staying disciplined: Carving out time to read despite constant distractions. Reading is “me-time”.</p>
+
+<p>Choosing wisely: Finding themes that push your thinking at work or feed your curiosity in life.</p>
+
+<p>The best PMs I’ve worked with weren’t just fast learners, they built deep pattern recognition that came from years of lived experiences enriched by lots of reading. The Collison brothers are known to be voracious readers.</p>
+
+<h2>Launch Less, Learn More: What Stripe and Figma Get Right About Storytelling</h2>
+
+<p>Two major conferences took place in San Francisco this week: Figma’s Config and Stripe’s Sessions. Each showcased bold product bets moving design and payments forward by leaps and bounds.</p>
+
+<p>Highlights from Figma’s Config 2025:</p>
+
+<p>Figma Make: Design, prompt, and validate—all in Figma</p>
+
+<p>Figma Sites: Design all the way to production</p>
+
+<p>Grid: Seamlessly shift from freeform to structured designs</p>
+<aside class="calc" id="cost">
+<h3>What if Decoder took off?</h3>
+<p>Try my 12-page paper at a different scale. Assume each reader runs one analysis a day.</p>
+<label>Daily readers <output for="people" id="count">1,000</output>
+<input id="people" type="range" min="100" max="20000" step="100" value="1000"></label>
+<label>Cost per analysis <output for="rate" id="price">$0.40</output>
+<input id="rate" type="range" min="1" max="100" value="40" aria-label="Cost per analysis in cents"></label>
+<div class="totals" aria-live="polite"><div>Per day<strong id="day">$400</strong></div><div>Over 30 days<strong id="month">$12,000</strong></div></div>
+<button type="button" id="example">Try the 10,000-reader example</button>
+<small>API costs only. This assumes a fixed price per paper.</small>
+</aside>
+<script>
+{
+const get = id => document.getElementById(id)
+const people=get('people'), rate=get('rate')
+function update(){
+ const cost=people.value*rate.value/100
+ get('count').value=Number(people.value).toLocaleString('en-US')
+ get('price').value='$'+(rate.value/100).toFixed(2)
+ get('day').textContent='$'+cost.toLocaleString('en-US')
+ get('month').textContent='$'+(cost*30).toLocaleString('en-US')
+}
+people.oninput=rate.oninput=update
+get('example').onclick=()=>{people.value=10000; rate.value=40; update()}
+update()
+}
+</script>
+
+
+<p>Figma Draw: Bring unbounded expression and texture into vector layers</p>
+
+<p>Figma Buzz: Design excellence in any format</p>
+
+<p>Highlights from Stripe Sessions 2025:</p>
+
+<p>Stripe Orchestration: Manage multiple processors with full control</p>
+
+<p>Managed Payments: Stripe becomes your merchant of record</p>
+
+<p>125+ payment methods, now including stablecoins and real-time payments</p>
+
+<p>Cross-account customer sharing: Remove checkout friction</p>
+
+<p>Revenue recognition in hours: Close books same-day</p>
+
+<p>I learned two things from these conferences:</p>
+
+<p>Companies are skipping incremental constant changes and going straight to announcing large step changes. These weren’t just marginal improvements—they were fundamental rewrites of the user experience. Customers now expect dramatically better outcomes for the same price, and they expect those leaps to come faster than ever.</p>
+
+<p>The era of the “always-on” launch is over. Bundled moments are back. As companies launch more frequently, they risk overwhelming their users with a constant firehose of updates. To cut through the noise, many are shifting to one or two well-staged launches per year. Large launches are being bundled into coherent narratives that are easier to market and easier for customers to adopt. This is the case at Square (stay tuned tomorrow!) and at Brex, where the company now has quarterly releases.</p>
+
+<p>Companies without these narrative-driven release moments may struggle to stay top-of-mind. In this landscape, even if they’re shipping great products, distribution and storytelling aren’t just GTM concerns; they are product strategy.</p>
+
+<p>Big launch moments are also high-leverage moments to expand LTV. The bundling of features can anchor pricing shifts or higher-tier upsells. </p>
+
+<p>If you’re launching something soon, ask: what’s the story arc? What’s the before/after transformation your users will feel?</p>
+
+<h2>The Traits That Still Win: Specialization, Taste, and Building Evals</h2>
+
+<h2>… Specializing</h2>
+
+<p>Traits that may cease to be valuable</p>
+
+<p>As AI reshapes how we build and what we automate, the traits that once defined great PMs are less differentiated. Being a generalist, cross-functional alignment and writing product requirements are becoming less differentiating or less important. In some cases, they are table stakes.  In others, they may even be liabilities, habits that need to be unlearned.”</p>
+
+<p>What does it take to stay valuable in this new era?</p>
+
+<p>Traits like “traditional intelligence”, “memorized knowledge”, and “being a generalist”, once were seen as high-effort signals. They are now losing their edge. We’re entering an era where specialization is becoming the critical differentiator.</p>
+
+<p>In the early 2020s, books like Range made the case for generalists—people who could connect ideas across disciplines. That’s still useful. But now, models are becoming better generalists than we are. They’ve digested the surface-level internet. So what becomes valuable? Knowing what isn’t in the training set: proprietary workflows, domain-specific data, niche mental models, and hard-earned insights from working alongside top 1% operators.</p>
+
+<h2>… Having taste</h2>
+
+<p>The Unsung Ingredient in Stripe, Square and Linear’s Success: Taste</p>
+
+<p>Design for the AI age</p>
+
+<p>Taste is a trait that has quietly but steadily risen in importance.</p>
+
+<p>Last September, I read about the rise of taste from Anu’s excellent substack post “Taste is Eating Silicon Valley”. Of course, this isn’t new. Shreyas Doshi has long emphasized the importance of product sense, essentially a refined version of taste developed through pattern recognition and judgment.</p>
+
+<p>What’s new is how overtly companies like Linear credit taste, not features or speed, for their success in an increasingly commoditized SaaS landscape.</p>
+
+<h2>… Building Evals</h2>
+
+<p>5 Principles for Product Managers Fending Off Obsolescence in the AI Era</p>
+
+<p>From a technical lens, another emerging trait is the ability to evaluate and “interview” your model. Models are stochastic, not deterministic, they don’t fail the same way every time. So QA and red teaming have become essential parts of a PM’s toolkit. This skillset will likely define the next generation of product leaders: not just writing PRDs, but knowing how to debug model behavior, recognize edge case failures, and guide your team through uncertainty.</p>
+
+<p>We’re inundated by information these days, there’s a new model or breakthrough every week. But the skill sets required to stand out in the age of AI won’t evolve as fast as headlines.</p>
+
+<p class="meta">Text edition from <a href="https://angelasanturbano.substack.com/p/reading-shipping-and-standing-out">Substack ↗</a>. See the original for media and links.</p>
+<hr><p><a href="subscribe.html">Subscribe via RSS</a></p><a href="disagreements.html">Read next &nbsp; → &nbsp; How I address disagreements</a></article></main>
+<footer id="reach-out"><a href="https://www.linkedin.com/in/angela-santurbano/">LinkedIn ↗</a><a href="https://x.com/angelasanturb">X ↗</a><a href="notebook.html">The notebook</a><a href="subscribe.html"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="16" r="2.3" fill="currentColor"/><path d="M2 9a9 9 0 0 1 9 9M2 2a16 16 0 0 1 16 16" stroke="currentColor" stroke-width="2.5" fill="none"/></svg> RSS</a></footer>
+<script src="franklin.data.js"></script><script src="ink.js"></script><script>
+const dog=Ink.franklin(document.querySelector('#dog'),{w:100})
+dog.strokes.forEach(s=>Ink.show(s,1))
+dog.washes.forEach(w=>w.setAttribute('opacity',1))
+</script></body></html>
