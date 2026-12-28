@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const slug=process.argv[2]
-if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug||'')||['notebook','index','subscribe','calculator'].includes(slug))throw Error('Use node write.mjs my-essay')
+if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug||'')||['notebook','index','about','projects','subscribe','calculator'].includes(slug))throw Error('Use node write.mjs my-essay')
 fs.mkdirSync('drafts',{recursive:true})
 const draft='drafts/'+slug+'.txt', target='essays/'+slug+'.html'
 const posts=JSON.parse(fs.readFileSync('essays.json','utf8'))

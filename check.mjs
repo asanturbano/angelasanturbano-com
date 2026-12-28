@@ -11,7 +11,7 @@ nodes.rate.value=1
 nodes.people.value=100
 nodes.people.oninput()
 assert.equal(nodes.month.textContent,'$30')
-for(const slug of ['index','subscribe',...JSON.parse(fs.readFileSync('essays.json')).map(p=>p.slug)]){
+for(const slug of ['index','about','projects','subscribe',...JSON.parse(fs.readFileSync('essays.json')).map(p=>p.slug)]){
  const html=fs.readFileSync(slug+'.html','utf8')
  for(const [,path] of html.matchAll(/(?:href|src)="([^"#]+)"/g)){
  if(!path.startsWith('https:'))assert(fs.existsSync(path.split('?')[0]),path)

@@ -4,7 +4,7 @@ From this site's folder, run `node write.mjs my-first-essay`. Choose a unique lo
 
 Run the same command again to generate your essay, the homepage and feed.xml. Repeating this replaces the generated version of this essay with your local draft. Keep the original draft on your computer. Drafts are ignored by Git, but generated pages, illustrations and essay sources become public when pushed. Keep unpublished drafts outside any folder you deploy directly.
 
-For custom interactions, edit the HTML fragment in essays instead, then run `node build.mjs`. See decoder and calculator.html for an example. Use the build command for future edits to custom HTML because the text command would overwrite them. Metadata lives in essays.json. The newest piece leads the homepage. Existing portfolio entries come from notebook.html and additional ideas live in build.mjs.
+For custom interactions, edit the HTML fragment in essays instead, then run `node build.mjs`. See decoder and calculator.html for an example. Use the build command for future edits to custom HTML because the text command would overwrite them. Metadata lives in essays.json. Writing appears newest first. Projects and About have their own pages. Existing portfolio entries come from notebook.html and additional ideas live in build.mjs.
 
 ## Review before publishing
 
