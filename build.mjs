@@ -18,8 +18,8 @@ function page(title,desc,path,body,img){
 <meta property="og:title" content="${esc(title)}"><meta property="og:image" content="${site+(img||'og.jpg')}">
 <link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;display=swap">
-<link rel="stylesheet" href="paper.css?v=4"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@0;1&amp;family=IM+Fell+English:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="paper.css?v=5"></head><body>
 <header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
 <nav>${nav('index','Writing')}${nav('projects','Projects &amp; ideas')}${nav('about','About')}${nav('subscribe',rss)}</nav></header>
 <main>${body}</main>
