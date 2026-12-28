@@ -1,9 +1,9 @@
-:root{color-scheme:dark;--bg:#151618;--ink:#f4f0e8;--sub:#b5b7bd;--line:#333538;--gold:#efbd80}
+:root{--display:"Cormorant Garamond",Cochin,"Palatino Linotype",Georgia,serif;--book:"EB Garamond","Hoefler Text",Georgia,serif;color-scheme:dark;--bg:#151618;--ink:#f4f0e8;--sub:#b5b7bd;--line:#333538;--gold:#efbd80}
 *{box-sizing:border-box}
 body{max-width:736px;padding:0 28px;margin:auto;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header,nav,.brand,footer,.totals{display:flex;align-items:center}
 header{justify-content:space-between;padding:42px 0 25px;border-bottom:1px solid var(--line)}
-.brand{gap:11px;font:23px Georgia,serif;letter-spacing:-.6px}
+.brand{gap:11px;font:italic 600 28px/1.2 var(--display);letter-spacing:-.4px}
 #dog{width:27px;height:46px;filter:invert(1)}
 nav,footer{gap:23px;font-size:14px;color:var(--sub)}
 nav svg{vertical-align:-2px}
@@ -12,7 +12,7 @@ header a,footer a,.row,li a{color:inherit;text-decoration:none}
 nav a[aria-current],header a:hover,footer a:hover,.row:hover h2,li a:hover{color:var(--gold)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
 main{margin:54px 0 72px}
-h1,h2,h3{margin:0;font:normal 44px/1.14 Georgia,serif;letter-spacing:-1.4px;text-wrap:pretty}
+h1,h2,h3{margin:0;font:600 50px/1.1 var(--display);letter-spacing:-.7px;text-wrap:pretty}
 h1{margin-bottom:36px}
 .row,li{display:block;margin-bottom:32px}
 h2,li a,li b{font:500 20px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.35px}
@@ -22,12 +22,12 @@ li a:after{content:" ↗";color:var(--gold);font-size:15px}
 small,.updated,.meta,.action,article>a,button,.calc{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 small,.updated,.meta{color:var(--sub)}
 .updated{display:block;font-size:13px;margin-top:5px}
-#about h2{margin:50px 0 24px;font:30px Georgia,serif}
+#about h2{margin:50px 0 24px;font:600 31px var(--display)}
 footer{border-top:1px solid var(--line);padding:24px 0 48px}
 footer a:last-child{margin-left:auto}
-article{font:20px/1.72 Georgia,serif;color:#deddd8;overflow-wrap:anywhere}
+article,.bio{font:22px/1.55 var(--book);color:#deddd8;overflow-wrap:anywhere}
 article h1{margin:22px 0 14px;color:var(--ink)}
-article h2,h3{font:30px/1.25 Georgia,serif;letter-spacing:-.5px;margin:46px 0 20px;color:var(--ink)}
+article h2,h3{font:600 34px/1.16 var(--display);letter-spacing:-.5px;margin:46px 0 20px;color:var(--ink)}
 article img{display:block;width:100%;margin:32px auto;border-radius:5px}
 hr{border:none;border-top:1px solid var(--line);margin-top:42px}
 .calc{margin:38px 0;padding:28px;background:#202124;border-radius:6px;scroll-margin-top:20px}
@@ -38,14 +38,18 @@ input{width:100%;accent-color:var(--gold);height:26px;margin:7px 0 18px}
 .totals{gap:16%;flex-wrap:wrap}
 strong{font:28px Georgia,serif}
 button{border:1px solid currentColor;background:transparent;padding:8px 12px;margin:18px 0;border-radius:4px;cursor:pointer}
+.bio p{margin:0 0 1em}
+.bio p:first-child::first-letter{float:left;font:italic 600 3.2em/.85 var(--display);margin:.055em .1em 0 0;color:var(--gold)}
+#about details{margin-top:42px;font-size:15px;color:var(--sub)}
+#about summary{cursor:pointer}
 @media(max-width:670px){
 body{padding:0 21px}
 header{align-items:start;flex-direction:column;gap:20px;padding:24px 0 18px}
 nav{justify-content:space-between;width:100%;gap:6px;font-size:clamp(13px,3.7vw,15px)}
 main{margin:36px 0 52px}
-h1{font-size:37px;margin-bottom:28px}
+h1{font-size:41px;margin-bottom:28px}
 .row,li{margin-bottom:28px}
 .calc{padding:16px}
-article{font-size:19px}
+article,.bio{font-size:21px}
 footer{gap:14px}
 }

@@ -17,7 +17,9 @@ function page(title,desc,path,body,img){
 <link rel="canonical" href="${site+path}"><link rel="icon" href="favicon.svg?v=2">
 <meta property="og:title" content="${esc(title)}"><meta property="og:image" content="${site+(img||'og.jpg')}">
 <link rel="alternate" type="application/rss+xml" title="Angela Santurbano" href="feed.xml">
-<link rel="stylesheet" href="paper.css?v=3"></head><body>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&amp;family=EB+Garamond:ital,wght@0,400;1,400&amp;display=swap">
+<link rel="stylesheet" href="paper.css?v=4"></head><body>
 <header><a class="brand" href="index.html"><svg id="dog" aria-hidden="true" viewBox="-5 -5 110 180"></svg>Angela Santurbano</a>
 <nav>${nav('index','Writing')}${nav('projects','Projects &amp; ideas')}${nav('about','About')}${nav('subscribe',rss)}</nav></header>
 <main>${body}</main>
@@ -30,7 +32,7 @@ dog.washes.forEach(w=>w.setAttribute('opacity',1))
 }
 const ids=new Set()
 for(const p of posts){
- if(!/^[a-z0-9-]+$/.test(p.slug)||ids.has(p.slug)||['index','about','projects','notebook','subscribe','calculator'].includes(p.slug))throw Error(p.slug)
+ if(!/^[a-z0-9-]+$/.test(p.slug)||ids.has(p.slug)||['index','about','projects','notebook','subscribe','bio','calculator'].includes(p.slug))throw Error(p.slug)
  ids.add(p.slug)
  if(p.image&&(!p.alt||!fs.existsSync(p.image)))throw Error('Check illustration and alt text')
  p.body=read('essays/'+p.slug+'.html').replace('<!-- calculator -->',()=>read('calculator.html'))
@@ -57,8 +59,8 @@ write('projects.html',page('Projects & ideas · '+name,'Experiments, prototypes 
 <li><b>Remembering chapter two</b> <small>Idea</small><span class="note">Could a reading companion tell when I need an idea from an earlier chapter and ask me to recall it just then?</span></li></ul>
 ${section('projects')}`))
 write('about.html',page('About · '+name,'About Angela Santurbano','about',`
-<section id="about"><h1>About</h1>${section('about').replace('under the contents','beside my name')}
-<p>My <a href="notebook.html">old notebook</a> is still on the desk.</p><h2>Elsewhere on Substack</h2>${section('writing')}</section>`))
+<section id="about"><h1>About</h1><div class="bio">${read('bio.html')}</div>
+<details><summary>Earlier versions of this site</summary><p><a href="notebook.html">The notebook</a> and <a href="night-market/">the night market</a></p></details><h2>Elsewhere on Substack</h2>${section('writing')}</section>`))
 posts.forEach((p,i)=>{
  const next=posts[(i+1)%posts.length]
  write(p.url,page(p.title+' · '+name,p.summary,p.slug,`
