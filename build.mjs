@@ -24,7 +24,7 @@ function page(title,desc,path,body,img){
 <nav>${nav('index','Writing')}${nav('projects','Projects &amp; ideas')}${nav('about','About')}${nav('history','History')}${nav('subscribe',rss)}</nav></header>
 <main>${body}</main>
 <footer id="reach-out"><a href="https://www.linkedin.com/in/angela-santurbano/">LinkedIn ↗</a><a href="https://x.com/angelasanturb">X ↗</a></footer>
-<script src="franklin.js?v=2"></script></body></html>`
+<script src="franklin.js?v=3"></script></body></html>`
 }
 const ids=new Set()
 for(const p of posts){
