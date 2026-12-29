@@ -43,9 +43,9 @@
     <path fill="url(#slate)" stroke="none" d="M68 37Q78 16 92 18L102 22 98 29 102 33Q90 33 88 44L85 39 76 44 80 37Z"/>
     <path fill="url(#charcoal)" d="M76 29Q80 16 78 10Q81 6 86 10L94 21Q88 22 87 33L85 29 79 34Z"/>
     <path fill="#c88f57" stroke="none" d="M95 26Q98 21 103 25L101 27ZM88 39Q96 32 101 34L94 40Z"/>
-    <path stroke="none" fill="#231e20" d="M96 28Q101 25 104 29Q100 34 96 28M122 32Q132 30 127 37L123 36ZM101 36Q110 41 125 37Q110 46 101 36"/>
+    <path stroke="none" fill="#231e20" d="M96 28Q101 25 104 29Q100 34 96 28M122 32Q132 30 127 37L123 36Z"/>
     <circle cx="101" cy="28" r=".9" fill="white" stroke="none"/>
-    <path fill="#ce7465" stroke-width=".8" d="M108 40Q107 49 111 48L114 40Z"/></g>
+    <path fill="none" stroke-width="1.4" d="M103 37Q110 41 125 37"/></g>
    </g>
   </g>
   <g id="sit">
@@ -68,9 +68,9 @@
     <g fill="#211e20" stroke-width=".8">
      <g id="eyes"><path d="M49 31Q54 29 56 34Q51 37 49 31M71 33Q74 28 78 30Q76 36 71 33"/>
       <path fill="none" stroke="white" stroke-width="1.7" d="M53 32h.2M75 31h.2"/></g>
-     <path d="M57 46Q62 42 69 45Q64 55 57 46M54 49Q65 56 73 48Q66 68 54 49Z"/>
+     <path d="M57 46Q62 42 69 45Q64 55 57 46Z"/>
     </g>
-    <path fill="#d47970" stroke-width=".85" d="M60 54Q64 52 68 54Q69 64 63 64Q59 63 60 54Z"/>
+    <path fill="none" stroke-width="1.35" d="M63 49v3M56 51Q59 54 63 52Q67 54 71 50"/>
    </g>
   </g>
  </g>
