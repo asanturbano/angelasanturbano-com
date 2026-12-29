@@ -119,3 +119,7 @@ nav svg{display:none}
   .quill{transform-origin:2px 41px;position:absolute;left:0;top:0;width:38px;height:44px;z-index:1}
   .breeze svg{position:absolute;width:140px;height:80px;margin:-40px 0 0 -70px;fill:none;stroke:#a45d30;stroke-linecap:round;stroke-dasharray:1 1;opacity:0}
 }
+
+@media screen and (hover:hover) and (pointer:fine) and (forced-colors:none){
+  a[href]:not(.shot),button:enabled,summary{cursor:url("manicule.svg") 3 3,pointer}
+}
